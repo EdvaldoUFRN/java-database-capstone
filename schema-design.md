@@ -1,4 +1,4 @@
-1. Design de Banco de Dados Relacional (MySQL)
+## MySQL Database Design
 O modelo relacional garante a consistência para operações críticas, como o agendamento de consultas e o gerenciamento de perfis de usuários.
 
 Tabelas e Estrutura
@@ -42,7 +42,7 @@ CREATE TABLE appointments (
     CONSTRAINT fk_patient FOREIGN KEY (patient_id) REFERENCES patients(patient_id) ON DELETE CASCADE,
     CONSTRAINT fk_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id) ON DELETE CASCADE
 );
-2. Design de Coleção de Documentos (MongoDB)
+## MongoDB Collection Design
 Para as Prescrições, optamos por um modelo NoSQL. O motivo é que as prescrições podem variar drasticamente entre especialidades (ex: uma receita oftalmológica vs. uma psiquiátrica), exigindo uma estrutura de dados aninhada e flexível.
 
 Coleção: prescriptions
@@ -53,35 +53,20 @@ Exemplo de Documento JSON:
 JSON
 
 {
-  "_id": "64f1a2b3c4d5e6f7a8b9c0d1",
-  "appointment_id": 1025, // Referência ao ID do MySQL
-  "patient_id": 45,
-  "doctor_info": {
-    "name": "Dra. Ana Souza",
-    "crm": "12345-SP"
-  },
-  "issue_date": "2023-10-27T14:30:00Z",
-  "diagnosis": "Hipertensão Estágio 1",
-  "medications": [
-    {
-      "medicine_name": "Losartana Potássica",
-      "dosage": "50mg",
-      "frequency": "1 vez ao dia",
-      "duration": "Uso contínuo"
-    },
-    {
-      "medicine_name": "Hidroclorotiazida",
-      "dosage": "25mg",
-      "frequency": "Pela manhã",
-      "duration": "30 dias"
-    }
-  ],
-  "observations": "Paciente deve reduzir consumo de sódio e retornar em 3 meses.",
-  "vitals_at_time": {
-    "blood_pressure": "140/90",
-    "weight_kg": 78.5
+  "_id": "64abc123456",
+  "patientName": "John Smith",
+  "appointmentId": 51,
+  "medication": "Paracetamol",
+  "dosage": "500mg",
+  "doctorNotes": "Tome 1 comprimido a cada 6 horas.",
+  "refillCount": 2,
+  "issueDate": "2023-10-27T10:00:00Z", 
+  "pharmacy": {
+    "name": "Walgreens SF",
+    "location": "Market Street"
   }
 }
+
 Justificativa do Design
 Híbrido (Polyglot Persistence): Usamos MySQL para o que é fixo (quem é o médico, quem é o paciente) para evitar duplicidade de dados. Usamos MongoDB para a parte clínica (prescrições) pois documentos JSON permitem anexar resultados de exames ou listas de medicamentos sem precisar alterar o esquema do banco toda vez.
 
