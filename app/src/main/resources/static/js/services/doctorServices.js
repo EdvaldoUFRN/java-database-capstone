@@ -1,53 +1,95 @@
-/*
-  Import the base API URL from the config file
-  Define a constant DOCTOR_API to hold the full endpoint for doctor-related actions
+/* doctorServices.js - Gerenciamento de interações da API para Médicos */
 
+// Importar URL Base da API do arquivo de configuração centralizado
+import { API_BASE_URL } from "../config/config.js";
 
-  Function: getDoctors
-  Purpose: Fetch the list of all doctors from the API
+// Definir o Endpoint base para ações relacionadas a médicos
+const DOCTOR_API = API_BASE_URL + '/doctor';
 
-   Use fetch() to send a GET request to the DOCTOR_API endpoint
-   Convert the response to JSON
-   Return the 'doctors' array from the response
-   If there's an error (e.g., network issue), log it and return an empty array
+/**
+ * Função: getDoctors
+ * Objetivo: Buscar a lista de todos os médicos cadastrados.
+ */
+export async function getDoctors() {
+    try {
+        const response = await fetch(DOCTOR_API);
+        const data = await response.json();
+        // Retorna a lista de médicos ou uma lista vazia se não houver dados
+        return data.doctors || [];
+    } catch (error) {
+        console.error("Erro ao buscar médicos:", error);
+        return []; // Retorna lista vazia para evitar quebra no frontend
+    }
+}
 
+/**
+ * Função: deleteDoctor
+ * Objetivo: Remover um médico específico usando ID e token de autenticação.
+ */
+export async function deleteDoctor(id, token) {
+    try {
+        // Constrói a URL com ID e token conforme os parâmetros de rota
+        const response = await fetch(`${DOCTOR_API}/delete/${id}/${token}`, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        return {
+            success: response.ok,
+            message: data.message || "Operação finalizada."
+        };
+    } catch (error) {
+        console.error("Erro ao deletar médico:", error);
+        return { success: false, message: "Erro de rede ao tentar deletar." };
+    }
+}
 
-  Function: deleteDoctor
-  Purpose: Delete a specific doctor using their ID and an authentication token
+/**
+ * Função: saveDoctor
+ * Objetivo: Adicionar um novo médico ao sistema via POST.
+ */
+export async function saveDoctor(doctor, token) {
+    try {
+        const response = await fetch(`${DOCTOR_API}/save/${token}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(doctor)
+        });
+        const data = await response.json();
+        return {
+            success: response.ok,
+            message: data.message || "Médico salvo com sucesso."
+        };
+    } catch (error) {
+        console.error("Erro ao salvar médico:", error);
+        return { success: false, message: "Falha na comunicação com o servidor." };
+    }
+}
 
-   Use fetch() with the DELETE method
-    - The URL includes the doctor ID and token as path parameters
-   Convert the response to JSON
-   Return an object with:
-    - success: true if deletion was successful
-    - message: message from the server
-   If an error occurs, log it and return a default failure response
+/**
+ * Função: filterDoctors
+ * Objetivo: Buscar médicos com base em filtros de nome, horário e especialidade.
+ */
+export async function filterDoctors(name, time, specialty) {
+    try {
+        // Garante que valores vazios sejam tratados como strings para a rota
+        const searchName = name || "";
+        const searchTime = time || "";
+        const searchSpecialty = specialty || "";
 
+        const response = await fetch(`${DOCTOR_API}/filter/${searchName}/${searchTime}/${searchSpecialty}`);
 
-  Function: saveDoctor
-  Purpose: Save (create) a new doctor using a POST request
-
-   Use fetch() with the POST method
-    - URL includes the token in the path
-    - Set headers to specify JSON content type
-    - Convert the doctor object to JSON in the request body
-
-   Parse the JSON response and return:
-    - success: whether the request succeeded
-    - message: from the server
-
-   Catch and log errors
-    - Return a failure response if an error occurs
-
-
-  Function: filterDoctors
-  Purpose: Fetch doctors based on filtering criteria (name, time, and specialty)
-
-   Use fetch() with the GET method
-    - Include the name, time, and specialty as URL path parameters
-   Check if the response is OK
-    - If yes, parse and return the doctor data
-    - If no, log the error and return an object with an empty 'doctors' array
-
-   Catch any other errors, alert the user, and return a default empty result
-*/
+        if (response.ok) {
+            const data = await response.json();
+            return data.doctors || [];
+        } else {
+            console.error("Erro na resposta do filtro");
+            return [];
+        }
+    } catch (error) {
+        console.error("Erro ao filtrar médicos:", error);
+        alert("Erro ao realizar a busca. Tente novamente.");
+        return [];
+    }
+}
