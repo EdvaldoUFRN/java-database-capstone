@@ -1,41 +1,114 @@
-/*
-Import the overlay function for booking appointments from loggedPatient.js
+/* doctorCard.js */
 
-  Import the deleteDoctor API function to remove doctors (admin role) from docotrServices.js
+// Importação de funções de serviço que serão implementadas nos próximos laboratórios
+import { deleteDoctor } from "../services/doctorServices.js";
+import { getPatientData } from "../services/patientServices.js";
 
-  Import function to fetch patient details (used during booking) from patientServices.js
+/**
+ * Cria e retorna um elemento DOM para um cartão individual de médico.
+ * @param {Object} doctor - Objeto contendo os dados do médico.
+ */
+export function createDoctorCard(doctor) {
+    // 1. Cria o contêiner principal do cartão
+    const card = document.createElement("div");
+    card.classList.add("doctor-card");
 
-  Function to create and return a DOM element for a single doctor card
-    Create the main container for the doctor card
-    Retrieve the current user role from localStorage
-    Create a div to hold doctor information
-    Create and set the doctor’s name
-    Create and set the doctor's specialization
-    Create and set the doctor's email
-    Create and list available appointment times
-    Append all info elements to the doctor info container
-    Create a container for card action buttons
-    === ADMIN ROLE ACTIONS ===
-      Create a delete button
-      Add click handler for delete button
-     Get the admin token from localStorage
-        Call API to delete the doctor
-        Show result and remove card if successful
-      Add delete button to actions container
-   
-    === PATIENT (NOT LOGGED-IN) ROLE ACTIONS ===
-      Create a book now button
-      Alert patient to log in before booking
-      Add button to actions container
-  
-    === LOGGED-IN PATIENT ROLE ACTIONS === 
-      Create a book now button
-      Handle booking logic for logged-in patient   
-        Redirect if token not available
-        Fetch patient data with token
-        Show booking overlay UI with doctor and patient info
-      Add button to actions container
-   
-  Append doctor info and action buttons to the car
-  Return the complete doctor card element
-*/
+    // 2. Busca o Papel do Usuário no localStorage
+    const role = localStorage.getItem("userRole");
+
+    // 3. Cria a Seção de Informações do Médico
+    const infoDiv = document.createElement("div");
+    infoDiv.classList.add("doctor-info");
+
+    const name = document.createElement("h3");
+    name.textContent = doctor.name;
+
+    const specialization = document.createElement("p");
+    specialization.innerHTML = `<strong>Especialidade:</strong> ${doctor.specialization}`;
+
+    const email = document.createElement("p");
+    email.innerHTML = `<strong>Email:</strong> ${doctor.email}`;
+
+    const availability = document.createElement("p");
+    // Une o array de horários com uma vírgula para exibição
+    const times = doctor.availability ? doctor.availability.join(", ") : "Nenhum horário disponível";
+    availability.innerHTML = `<strong>Disponibilidade:</strong> ${times}`;
+
+    // Anexa as informações ao contêiner de info
+    infoDiv.appendChild(name);
+    infoDiv.appendChild(specialization);
+    infoDiv.appendChild(email);
+    infoDiv.appendChild(availability);
+
+    // 4. Criar Contêiner de Botões de Ação
+    const actionsDiv = document.createElement("div");
+    actionsDiv.classList.add("card-actions");
+
+    // 5. Adicionar Botões Condicionalmente com Base no Papel
+
+    // --- AÇÕES DO ADMINISTRADOR ---
+    if (role === "admin") {
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Delete";
+        removeBtn.classList.add("delete-btn");
+
+        removeBtn.addEventListener("click", async () => {
+            if (confirm(`Deseja realmente excluir o(a) Dr(a). ${doctor.name}?`)) {
+                const token = localStorage.getItem("token");
+                try {
+                    const success = await deleteDoctor(doctor.id, token);
+                    if (success) {
+                        card.remove(); // Remove o cartão do DOM em caso de sucesso
+                        alert("Médico excluído com sucesso.");
+                    }
+                } catch (error) {
+                    console.error("Erro ao excluir médico:", error);
+                }
+            }
+        });
+        actionsDiv.appendChild(removeBtn);
+    }
+
+    // --- AÇÕES DO PACIENTE (NÃO LOGADO) ---
+    else if (role === "patient") {
+        const bookNow = document.createElement("button");
+        bookNow.textContent = "Book Now";
+        bookNow.addEventListener("click", () => {
+            alert("Patient needs to login first."); // Alerta que login é necessário
+        });
+        actionsDiv.appendChild(bookNow);
+    }
+
+    // --- AÇÕES DO PACIENTE CONECTADO ---
+    else if (role === "loggedPatient") {
+        const bookNow = document.createElement("button");
+        bookNow.textContent = "Book Now";
+        bookNow.addEventListener("click", async (e) => {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                alert("Sessão expirada. Por favor, faça login novamente.");
+                window.location.href = "/";
+                return;
+            }
+            try {
+                // Busca os dados do paciente antes de abrir o agendamento
+                const patientData = await getPatientData(token);
+                // Função que será importada do módulo de agendamento (Ex: patientDashboard.js)
+                if (typeof showBookingOverlay === "function") {
+                    showBookingOverlay(e, doctor, patientData);
+                } else {
+                    console.error("Função showBookingOverlay não encontrada.");
+                }
+            } catch (error) {
+                console.error("Erro ao buscar dados do paciente:", error);
+            }
+        });
+        actionsDiv.appendChild(bookNow);
+    }
+
+    // 6. Montagem Final e Retorno
+    card.appendChild(infoDiv);
+    card.appendChild(actionsDiv);
+
+    return card;
+}

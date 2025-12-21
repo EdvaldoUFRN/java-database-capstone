@@ -1,14 +1,17 @@
-<!-- patientDashboard.html -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="../assets/images/logo/logo.png" />
-    <title>PatientDashboard</title>
-    <link rel="stylesheet" href="../assets/css/adminDashboard.css">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/patientDashboard.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Clinic Management</title>
+
+    <link rel="icon" type="image/png" href="../assets/images/logo/Logo.png" />
+
+    <link rel="stylesheet" href="../assets/css/adminDashboard.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/patientDashboard.css" />
+
     <script src="../js/render.js" defer></script>
     <script src="../js/util.js" defer></script>
     <script src="../js/components/header.js" defer></script>
@@ -17,47 +20,55 @@
 </head>
 
 <body onload="renderContent()">
-    <div class="container">
-        <div class="wrapper">
-            <div id="header"></div>
-            <main class="main-content">
-                <input type="text" id="searchBar" class="searchBar" placeholder="Search Bar for custom output" />
-                <div class="filter-wrapper">
-                    <select class="filter-select" id="filterTime">
-                        <option value="">Sort by Time</option>
-                        <option value="AM">AM</option>
-                        <option value="PM">PM</option>
-                    </select>
-                    <select class="filter-select" id="filterSpecialty">
-                        <option value="">Filter by Specialty</option>
-                        <option value="Cardiologist">Cardiologist</option>
-                        <option value="Dermatologist">Dermatologist</option>
-                        <option value="Neurologist">Neurologist</option>
-                        <option value="Pediatrician">Pediatrician</option>
-                        <option value="Orthopedic">Orthopedic</option>
-                        <option value="Gynecologist">Gynecologist</option>
-                        <option value="Psychiatrist">Psychiatrist</option>
-                        <option value="Dentist">Dentist</option>
-                        <option value="Ophthalmologist">Ophthalmologist</option>
-                        <option value="Ent">ENT Specialist</option>
-                        <option value="Urologist">Urologist</option>
-                        <option value="Oncologist">Oncologist</option>
-                        <option value="Gastroenterologist">Gastroenterologist</option>
-                        <option value="General">General Physician</option>
-                    </select>
-                </div>
-                <div id="content"></div>
-            </main>
-            <div id="footer"></div>
+<div class="container">
+    <div class="wrapper">
+        <div id="header"></div>
+
+        <main class="main-content">
+            <input type="text" id="searchBar" class="searchBar" placeholder="Pesquisar médicos por nome..." />
+
+            <div class="filter-wrapper">
+                <select class="filter-select" id="filterTime">
+                    <option value="">Ordenar por Horário</option>
+                    <option value="AM">Manhã (AM)</option>
+                    <option value="PM">Tarde (PM)</option>
+                </select>
+
+                <select class="filter-select" id="filterSpecialty">
+                    <option value="">Filtrar por Especialidade</option>
+                    <option value="Cardiologist">Cardiologista</option>
+                    <option value="Dermatologist">Dermatologista</option>
+                    <option value="Neurologist">Neurologista</option>
+                    <option value="Pediatrician">Pediatra</option>
+                    <option value="Orthopedic">Ortopedista</option>
+                    <option value="Gynecologist">Ginecologista</option>
+                    <option value="Psychiatrist">Psiquiatra</option>
+                    <option value="Dentist">Dentista</option>
+                    <option value="Ophthalmologist">Oftalmologista</option>
+                    <option value="Ent">Otorrinolaringologista (ENT)</option>
+                    <option value="Urologist">Urologista</option>
+                    <option value="Oncologist">Oncologista</option>
+                    <option value="Gastroenterologist">Gastroenterologista</option>
+                    <option value="General">Clínico Geral</option>
+                </select>
+            </div>
+
+            <div id="content"></div>
+        </main>
+
+        <div id="footer"></div>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <div id="modal-body">
         </div>
     </div>
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close" id="closeModal">&times;</span>
-            <div id="modal-body"></div>
-        </div>
-    </div>
-    <script type="module" src="../js/patientDashboard.js" defer></script>
+</div>
+
+<script type="module" src="../js/patientDashboard.js" defer></script>
 </body>
 
 </html>

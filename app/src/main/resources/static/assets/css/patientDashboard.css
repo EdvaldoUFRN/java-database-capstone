@@ -1,80 +1,85 @@
 /* This is the style sheet for the patientDashboard.html */
-  .card-actions {
-    background-color: #244557;
-    padding: 10px;
-    text-align: center;
-  }
 
-  .card-actions:hover{
-    background-color: #1c3745;
-  }
-  .ripple-overlay {
-    position: fixed;
+/* 1. Estilização das Ações do Cartão do Médico */
+.card-actions {
+    background-color: #244557; /* Fundo escuro conforme o tema */
+    padding: 10px;
+    text-align: center; /* Texto centralizado */
+    transition: background-color 0.3s ease;
+}
+
+.card-actions:hover {
+    background-color: #1c3745; /* Escurece levemente no hover para feedback */
+}
+
+/* 2. Sobreposição de Ripple para Feedback Visual */
+.ripple-overlay {
+    position: fixed; /* Posicionamento fixo para aparecer sobre qualquer lugar da tela */
     width: 20px;
     height: 20px;
     background-color: #1c3745;
-    border-radius: 50%;
+    border-radius: 50%; /* Formato circular */
     z-index: 9999;
-    transform: translate(-50%, -50%) scale(0);
-    transition: transform 1s ease-out, opacity 1s ease;
-  }
-  
-  .ripple-overlay.active {
-    transform: translate(-50%, -50%) scale(150);
-    opacity: 1;
-  }
-  
-  .modalApp {
-    position: fixed;
-  bottom: -100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 50%;
-  background: #fff;
-  padding: 20px;
-  z-index: 10000;
-  transition: bottom 1.5s ease-in;
-  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.3);
-  border-radius: 10px 10px 0 0;
-  text-align: center;
-  }
-  
-  .modalApp.active {
-    bottom: 0;
-  }
-  
-  .modalApp h2 {
-    margin-top: 20px;
-  }
-  
-  .modalApp input {
-    display: block;
-    margin: 10px auto;
-    padding: 10px;
-    width: 90%;
-    margin-bottom: 40px;
-  }
+    transform: translate(-50%, -50%) scale(0); /* Inicia invisível/escala zero */
+    transition: transform 1s ease-out, opacity 1s ease; /* Transição suave */
+    pointer-events: none;
+}
 
-  .modalApp select {
+.ripple-overlay.active {
+    transform: translate(-50%, -50%) scale(150); /* Expansão circular ao confirmar */
+    opacity: 1;
+}
+
+/* 3. Modal Pop-Up Inferior para Reserva */
+.modalApp {
+    position: fixed;
+    bottom: -100%; /* Inicialmente fora da tela (parte inferior) */
+    left: 50%;
+    transform: translateX(-50%); /* Centralização horizontal */
+    width: 50%;
+    background: #fff; /* Fundo branco */
+    padding: 20px;
+    z-index: 10000;
+    transition: bottom 1.5s ease-in; /* Animação de deslizar suave */
+    box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 10px 10px 0 0; /* Cantos superiores arredondados */
+    text-align: center;
+}
+
+.modalApp.active {
+    bottom: 0; /* Desliza para cima quando ativo */
+}
+
+.modalApp h2 {
+    margin-top: 20px;
+    color: #003e3e;
+}
+
+/* 4. Campos de Formulário Dentro do Modal */
+.modalApp input,
+.modalApp select {
     display: block;
-    margin: 10px auto;
-    padding: 10px;
-    width: 90%;
-    margin-bottom: 40px;
-  }
-  
-  .confirm-booking {
+    margin: 10px auto; /* Centralizados horizontalmente */
+    padding: 10px; /* Padding para usabilidade */
+    width: 90%; /* Largura uniforme de 90% */
+    margin-bottom: 40px; /* Espaçamento vertical para clareza */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* 5. Botão de Confirmação de Reserva */
+.confirm-booking {
     padding: 10px 20px;
-    background: #1c3745;
+    background: #1c3745; /* Cor escura combinando com o tema */
     color: #fff;
     border: none;
+    border-radius: 8px; /* Cantos arredondados para visual limpo */
     cursor: pointer;
-    
-  
-    
-  }
-  .confirm-booking:hover {
-    filter: brightness(1.2);
-    background-color: #1c3745;
-  }
-  
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.confirm-booking:hover {
+    filter: brightness(1.2); /* Aumenta o brilho no hover */
+    background-color: #1c3745; /* Mantém a base da cor */
+}

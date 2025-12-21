@@ -1,65 +1,171 @@
 /* This is the style sheet for the doctorDashboard.html */
-/* 
-**Table Header (`.table-header`)**
 
-* Set font size to `24px` for clear emphasis.
-* Use a dark teal color (`#015c5d`) for consistency with the theme.
-* Add `30px` bottom margin and remove right margin.
+/* **Reset & Estilos Base** */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-**Table Styling (`table`)**
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
 
-* Make the table full width (`100%`).
-* Collapse borders for clean lines.
-* Use a `sans-serif` font.
-* Add `20px` top margin for spacing.
+/* **Layout Wrapper** */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
-**Table Head (`thead`)**
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: url("../images/background/bg-index.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
 
-* Set a very light dark background (`#33333310`) for header row.
-* Use white text color (`#fff`).
+/* **Estilização de Pesquisa e Filtro** */
+.search-container {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
 
-**Table Cells (`td, th`)**
+#searchBar {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
 
-* Apply padding of `12px 16px` for spacing.
-* Center-align the text.
-* Add a subtle bottom border (`1px solid #ddd`).
+.filter-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
 
-**Table Row Styling**
+/* Today Button */
+.filter-btn {
+    padding: 10px 20px;
+    background-color: #015c5d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
 
-* Alternate row colors for better readability:
+.filter-btn:hover {
+    background-color: #017d7e;
+}
 
-  * Even rows: semi-transparent light grey (`#f9f9f959`).
-  * Odd rows: soft white background (`#ffffffc0`).
-* On hover: highlight row with a light teal overlay (`#015c5d39`).
+/* Date Picker */
+.date-input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    height: 40px;
+}
 
-**Prescription Button (`.prescription-btn`)**
+/* **Estilização da Tabela** */
+.table-container {
+    width: 100%;
+    max-width: 1000px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
 
-* Set size to `30px x 30px`.
-* Make it interactive with a pointer cursor.
-* Add transition effects for scale and brightness on hover.
-* On hover:
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: sans-serif;
+}
 
-  * Slightly enlarge (`scale(1.1)`)
-  * Brighten appearance
-* On click: slightly shrink (`scale(0.95)`).
+thead {
+    background-color: rgba(51, 51, 51, 0.9);
+    color: #fff;
+}
 
-**No Record Message (`.noPatientRecord`)**
+th, td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
 
-* Use a `16px` italic grey font to indicate no data gently.
+/* Cores de linha alternadas */
+tbody tr:nth-child(even) {
+    background-color: rgba(249, 249, 249, 0.7);
+}
 
-**Today Button (`.today-btn`)**
+tbody tr:nth-child(odd) {
+    background-color: rgba(255, 255, 255, 0.8);
+}
 
-* Add right margin (`10px`).
-* Add padding (`10px`).
-* Set background color to teal green (`#015c5d`).
+/* Destaque ao passar o mouse na linha */
+tbody tr:hover {
+    background-color: rgba(1, 92, 93, 0.2);
+}
 
-**Date Picker (`.date-picker`)**
+/* **Botão de Prescrição** */
+.prescription-btn {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    border: none;
+    background-color: #015c5d;
+    color: white;
+    border-radius: 50%;
+    transition: transform 0.2s, filter 0.2s;
+}
 
-* Add left margin (`10px`) and top margin (`13px`).
-* Round corners with `8px` radius.
-* Add padding (`10px`) and set fixed height (`30px`).
+.prescription-btn:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
 
----
+.prescription-btn:active {
+    transform: scale(0.95);
+}
 
-Let me know if you'd like a consolidated style guide for the entire HospitalCRM frontend.
- */
+/* **Mensagem Sem Registros** */
+.noPatientRecord {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    padding: 20px;
+    font-size: 16px;
+}
+
+/* **Design Responsivo** */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 24px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+    }
+
+    button, #searchBar {
+        width: 100%;
+    }
+}
