@@ -22,8 +22,7 @@ public class DashboardController {
     @GetMapping("/adminDashboard/{token}")
     public String adminDashboard(@PathVariable String token) {
         // Valida o token para a função "admin"
-        Map<String, Object> validation = service.validateToken(token, "admin");
-
+        Map<String, String> validation = service.validateToken(token, "admin").getBody();
         // Se o mapa de validação estiver vazio, o token é válido
         if (validation.isEmpty()) {
             return "admin/adminDashboard"; // Retorna o template Thymeleaf
@@ -40,8 +39,7 @@ public class DashboardController {
     @GetMapping("/doctorDashboard/{token}")
     public String doctorDashboard(@PathVariable String token) {
         // Valida o token para a função "doctor"
-        Map<String, Object> validation = service.validateToken(token, "doctor");
-
+        Map<String, String> validation = service.validateToken(token, "doctor").getBody();
         if (validation.isEmpty()) {
             return "doctor/doctorDashboard"; // Retorna o template Thymeleaf
         }

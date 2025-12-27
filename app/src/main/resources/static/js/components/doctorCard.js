@@ -4,11 +4,12 @@
 import { deleteDoctor } from "../services/doctorServices.js";
 import { getPatientData } from "../services/patientServices.js";
 
+
 /**
  * Cria e retorna um elemento DOM para um cartão individual de médico.
  * @param {Object} doctor - Objeto contendo os dados do médico.
  */
-export function createDoctorCard(doctor) {
+export function createDoctorCard(doctor, onBookClick) {
     // 1. Cria o contêiner principal do cartão
     const card = document.createElement("div");
     card.classList.add("doctor-card");
@@ -31,9 +32,8 @@ export function createDoctorCard(doctor) {
 
     const availability = document.createElement("p");
     // Une o array de horários com uma vírgula para exibição
-    const times = doctor.availability ? doctor.availability.join(", ") : "Nenhum horário disponível";
+    const times = doctor.availableTimes ? doctor.availableTimes.join(", ") : "Nenhum horário disponível";
     availability.innerHTML = `<strong>Disponibilidade:</strong> ${times}`;
-
     // Anexa as informações ao contêiner de info
     infoDiv.appendChild(name);
     infoDiv.appendChild(specialization);
@@ -82,7 +82,7 @@ export function createDoctorCard(doctor) {
     // --- AÇÕES DO PACIENTE CONECTADO ---
     else if (role === "loggedPatient") {
         const bookNow = document.createElement("button");
-        bookNow.textContent = "Book Now";
+        bookNow.textContent = "Book Seu cu no DoctorCard";
         bookNow.addEventListener("click", async (e) => {
             const token = localStorage.getItem("token");
             if (!token) {
@@ -94,10 +94,10 @@ export function createDoctorCard(doctor) {
                 // Busca os dados do paciente antes de abrir o agendamento
                 const patientData = await getPatientData(token);
                 // Função que será importada do módulo de agendamento (Ex: patientDashboard.js)
-                if (typeof showBookingOverlay === "function") {
-                    showBookingOverlay(e, doctor, patientData);
+                if (typeof onBookClick === "function") {
+                    onBookClick(e, doctor, patientData);
                 } else {
-                    console.error("Função showBookingOverlay não encontrada.");
+                    console.error("Função onBookClick não encontrada.");
                 }
             } catch (error) {
                 console.error("Erro ao buscar dados do paciente:", error);

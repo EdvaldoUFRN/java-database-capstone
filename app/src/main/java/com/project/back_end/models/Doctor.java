@@ -37,7 +37,7 @@ public class Doctor {
     @Pattern(regexp = "\\d{10}", message = "O número de telefone deve ter 10 dígitos")
     private String phone;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "doctor_available_times", joinColumns = @JoinColumn(name = "doctor_id"))
     @Column(name = "available_times")
     private List<String> availableTimes;

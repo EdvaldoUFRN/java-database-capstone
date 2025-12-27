@@ -16,7 +16,7 @@ function loadDoctorCards() {
       contentDiv.innerHTML = "";
 
       doctors.forEach(doctor => {
-        const card = createDoctorCard(doctor);
+        const card = createDoctorCard(doctor,showBookingOverlay);
         contentDiv.appendChild(card);
       });
     })
@@ -26,62 +26,86 @@ function loadDoctorCards() {
 }
 
 export function showBookingOverlay(e, doctor, patient) {
-  const button = e.target;
-  const rect = button.getBoundingClientRect();
-  console.log(patient.name)
-  console.log(patient)
-  const ripple = document.createElement("div");
-  ripple.classList.add("ripple-overlay");
-  ripple.style.left = `${e.clientX}px`;
-  ripple.style.top = `${e.clientY}px`;
-  document.body.appendChild(ripple);
+    // Verificação de segurança para evitar erros de 'undefined'
+    const times = doctor.availableTimes || [];
+    const specialty = doctor.specialization || "N/A";
 
-  setTimeout(() => ripple.classList.add("active"), 50);
+    const ripple = document.createElement("div");
+    ripple.classList.add("ripple-overlay");
+    ripple.style.left = `${e.clientX}px`;
+    ripple.style.top = `${e.clientY}px`;
+    document.body.appendChild(ripple);
 
-  const modalApp = document.createElement("div");
-  modalApp.classList.add("modalApp");
+    setTimeout(() => ripple.classList.add("active"), 50);
 
-  modalApp.innerHTML = `
+    const modalApp = document.createElement("div");
+    modalApp.classList.add("modalApp");
+
+    modalApp.innerHTML = `
+
+
+
+
+
     <h2>Book Appointment</h2>
-    <input class="input-field" type="text" value="${patient.name}" disabled />
+    <label>Patient</label>
+    <input class="input-field" type="text" value="${patient.name || 'Patient'}" disabled />
+    <label>Doctor</label>
     <input class="input-field" type="text" value="${doctor.name}" disabled />
-    <input class="input-field" type="text" value="${doctor.specialty}" disabled/>
+    <input class="input-field" type="text" value="${specialty}" disabled/>
     <input class="input-field" type="email" value="${doctor.email}" disabled/>
+    
+    <label>Date</label>
     <input class="input-field" type="date" id="appointment-date" />
+    
+    <label>Time Slot</label>
     <select class="input-field" id="appointment-time">
       <option value="">Select time</option>
-      ${doctor.availableTimes.map(t => `<option value="${t}">${t}</option>`).join('')}
+      ${times.map(t => `<option value="${t}">${t}</option>`).join('')}
     </select>
     <button class="confirm-booking">Confirm Booking</button>
+    <button class="close-modal">X</button>
   `;
+    modalApp.querySelector(".close-modal").addEventListener("click", () => {
+        ripple.remove();
+        modalApp.remove();
+    });
+    document.body.appendChild(modalApp);
+    setTimeout(() => modalApp.classList.add("active"), 600);
 
-  document.body.appendChild(modalApp);
+    modalApp.querySelector(".confirm-booking").addEventListener("click", async () => {
+        const date = modalApp.querySelector("#appointment-date").value;
+        const time = modalApp.querySelector("#appointment-time").value;
 
-  setTimeout(() => modalApp.classList.add("active"), 600);
+        if (!date || !time) {
+            alert("Please select both date and time.");
+            return;
+        }
 
-  modalApp.querySelector(".confirm-booking").addEventListener("click", async () => {
-    const date = modalApp.querySelector("#appointment-date").value;
-    const time = modalApp.querySelector("#appointment-time").value;
-    const token = localStorage.getItem("token");
-    const startTime = time.split('-')[0];
-    const appointment = {
-      doctor: { id: doctor.id },
-      patient: { id: patient.id },
-      appointmentTime: `${date}T${startTime}:00`,
-      status: 0
-    };
+        const token = localStorage.getItem("token");
+        const startTime = time.split('-')[0]; // Pega '14:00' de '14:00-15:00'
 
+        const appointment = {
+            doctor: { id: doctor.id },
+            patient: { id: patient.id },
+            appointmentTime: `${date}T${startTime}:00`, // Formato ISO para LocalDateTime do Java
+            status: 0
+        };
 
-    const { success, message } = await bookAppointment(appointment, token);
-
-    if (success) {
-      alert("Appointment Booked successfully");
-      ripple.remove();
-      modalApp.remove();
-    } else {
-      alert("❌ Failed to book an appointment :: " + message);
-    }
-  });
+        try {
+            const { success, message } = await bookAppointment(appointment, token);
+            if (success) {
+                alert("Appointment Booked successfully");
+                ripple.remove();
+                modalApp.remove();
+            } else {
+                alert("❌ Failed: " + message);
+            }
+        } catch (err) {
+            console.error(err);
+            alert("An error occurred during booking.");
+        }
+    });
 }
 
 
@@ -105,12 +129,12 @@ function filterDoctorsOnChange() {
 
   filterDoctors(name, time, specialty)
     .then(response => {
-      const doctors = response.doctors;
+        console.log(response);
+      const doctors = response;
       const contentDiv = document.getElementById("content");
       contentDiv.innerHTML = "";
 
       if (doctors.length > 0) {
-        console.log(doctors);
         doctors.forEach(doctor => {
           const card = createDoctorCard(doctor);
           contentDiv.appendChild(card);
